@@ -17,6 +17,5 @@ module ts_row(
 endmodule
 
 module ts_quorum(input wire [2:0] acked, output wire quorum);
-    wire [1:0] count = {1'b0,acked[0]} + {1'b0,acked[1]} + {1'b0,acked[2]};
-    assign quorum = count >= 2'd2;
+    assign quorum = acked[2] ? (acked[0] | acked[1]) : (acked[0] & acked[1]);
 endmodule

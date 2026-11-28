@@ -7,9 +7,9 @@ set_option maxRecDepth 65536
 
 def ts_quorum
     («acked» : BitVec 3) : BitVec 1 :=
-  let w0 : BitVec 2 := ((0 : BitVec 1) ++ (BitVec.extractLsb' 0 1 «acked»)) + ((0 : BitVec 1) ++ (BitVec.extractLsb' 1 1 «acked»))
-  let w1 : BitVec 2 := w0 + ((0 : BitVec 1) ++ (BitVec.extractLsb' 2 1 «acked»))
-  let w2 : BitVec 1 := BitVec.ofBool (decide (w1 ≥ (2 : BitVec 2)))
+  let w0 : BitVec 1 := (BitVec.extractLsb' 0 1 «acked») ||| (BitVec.extractLsb' 1 1 «acked»)
+  let w1 : BitVec 1 := (BitVec.extractLsb' 0 1 «acked») &&& (BitVec.extractLsb' 1 1 «acked»)
+  let w2 : BitVec 1 := if (BitVec.extractLsb' 2 1 «acked») = 1 then w0 else w1
   w2
 
 def ts_row
