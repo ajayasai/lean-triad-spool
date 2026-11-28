@@ -42,6 +42,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--regenerate", action="store_true")
     args = parser.parse_args()
+    (ROOT / "build").mkdir(exist_ok=True)
     src = " ".join("rtl/" + k + ".v" for k in ["row","ring","dispersion","routing"])
     subprocess.run([yosys(), "-Q","-T","-q","-p",f"read_verilog {src}; proc; opt_clean; check -assert; write_json build/cells.json"], cwd=ROOT, check=True)
     net = json.loads((ROOT/"build/cells.json").read_text())["modules"]

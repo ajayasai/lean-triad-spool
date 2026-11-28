@@ -18,6 +18,8 @@ The certificate is valid precisely when the old FIFO head is occupied and has a 
 
 A receipt is the node's assertion that it retained the exact issued fragment. A deployment that interprets a certificate as physical durability must enforce that node contract and drop old responses across reset and before reusing the same (slot, tag). Tags are finite. A delayed response carrying the same coordinates as a newly issued transaction is indistinguishable on these pins. The safety and ordering claims about binary RTL behavior apply to arbitrary pin traces.
 
+The host may use the four physical addresses again after retirement. The readback theorem at certificate presentation uses the most recent accepted write for each certified node at that address. An archive serving historical reads must preserve or copy those fragments under a longer-lived identifier before overwriting them.
+
 ## Dispersion and readback
 
 Split the 192-bit Quartet stripe from high to low into U=(D0,D1), V=(D2,D3), W=(P,Q). Each group has 64 bits. Rotate the groups on admission as follows.
